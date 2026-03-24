@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0",
+  "parserVersion": "0.1.0",
+  "source": {
+    "inputType": "docx_zip",
+    "originalFilename": "revista-missing-image.zip",
+    "docxEntry": "contenido.docx",
+    "imagesFolderEntry": "imagenes/",
+    "discoveredFiles": [
+      {
+        "path": "contenido.docx",
+        "kind": "docx",
+        "exists": true
+      },
+      {
+        "path": "imagenes/",
+        "kind": "folder",
+        "exists": true
+      }
+    ]
+  },
+  "magazine": {
+    "id": "mag_missing_image",
+    "slug": "mag-missing-image",
+    "title": "Revista con referencia inválida",
+    "cover": {
+      "type": "cover",
+      "title": {
+        "rawText": "Revista con referencia inválida",
+        "spans": [
+          {
+            "type": "text",
+            "text": "Revista con referencia inválida"
+          }
+        ]
+      },
+      "logoImageId": "img_logo_missing"
+    },
+    "sections": [
+      {
+        "id": "sec_articles",
+        "type": "articles",
+        "title": "Actualidad",
+        "slug": "actualidad",
+        "items": [
+          {
+            "id": "art_001",
+            "type": "article",
+            "title": {
+              "rawText": "Artículo con imagen faltante",
+              "spans": [
+                {
+                  "type": "text",
+                  "text": "Artículo con imagen faltante"
+                }
+              ]
+            },
+            "heroImageId": "img_missing",
+            "blocks": [
+              {
+                "id": "blk_1",
+                "type": "paragraph",
+                "content": {
+                  "rawText": "Texto.",
+                  "spans": [
+                    {
+                      "type": "text",
+                      "text": "Texto."
+                    }
+                  ]
+                }
+              }
+            ],
+            "imageRefs": [
+              "img_missing"
+            ],
+            "hyperlinkRefs": [],
+            "meta": {
+              "order": 1
+            }
+          }
+        ]
+      }
+    ],
+    "assets": {
+      "images": {}
+    },
+    "meta": {
+      "articleCount": 1,
+      "sectionCount": 1,
+      "adCount": 0,
+      "imageCount": 0,
+      "generatedFrom": "docx_zip"
+    }
+  },
+  "validation": {
+    "isValid": false,
+    "canRender": false,
+    "summary": {
+      "errorCount": 2,
+      "warningCount": 0
+    },
+    "errors": [
+      {
+        "code": "ASSET_IMAGE_NOT_FOUND",
+        "severity": "error",
+        "message": "No existe un asset para logoImageId.",
+        "path": "magazine.cover.logoImageId",
+        "entityId": "img_logo_missing"
+      },
+      {
+        "code": "ARTICLE_IMAGE_REF_INVALID",
+        "severity": "error",
+        "message": "El artículo referencia una imagen inexistente.",
+        "path": "magazine.sections[0].items[0].imageRefs[0]",
+        "entityId": "img_missing"
+      }
+    ],
+    "warnings": []
+  }
+}

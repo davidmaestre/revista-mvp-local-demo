@@ -1,0 +1,361 @@
+{
+  "schemaVersion": "1.0",
+  "parserVersion": "0.1.0",
+  "source": {
+    "inputType": "docx_zip",
+    "originalFilename": "revista-basica-v1.zip",
+    "docxEntry": "contenido.docx",
+    "imagesFolderEntry": "imagenes/",
+    "discoveredFiles": [
+      {
+        "path": "contenido.docx",
+        "kind": "docx",
+        "exists": true
+      },
+      {
+        "path": "imagenes/",
+        "kind": "folder",
+        "exists": true
+      },
+      {
+        "path": "imagenes/logo-entidad.png",
+        "kind": "image",
+        "exists": true
+      },
+      {
+        "path": "imagenes/portada-principal.jpg",
+        "kind": "image",
+        "exists": true
+      },
+      {
+        "path": "imagenes/articulo-hero.jpg",
+        "kind": "image",
+        "exists": true
+      },
+      {
+        "path": "imagenes/articulo-equipo.jpg",
+        "kind": "image",
+        "exists": true
+      },
+      {
+        "path": "imagenes/anuncio-a.jpg",
+        "kind": "image",
+        "exists": true
+      },
+      {
+        "path": "imagenes/anuncio-b.jpg",
+        "kind": "image",
+        "exists": true
+      }
+    ]
+  },
+  "magazine": {
+    "id": "mag_demo_marzo_2026",
+    "slug": "revista-demo-marzo-2026",
+    "title": "Revista Demo Marzo 2026",
+    "issue": "03/2026",
+    "language": "es",
+    "cover": {
+      "type": "cover",
+      "title": {
+        "rawText": "Revista Demo Marzo 2026",
+        "spans": [
+          {
+            "type": "text",
+            "text": "Revista Demo Marzo 2026"
+          }
+        ]
+      },
+      "subtitle": {
+        "rawText": "Edición básica de validación del pipeline",
+        "spans": [
+          {
+            "type": "text",
+            "text": "Edición básica de validación del pipeline"
+          }
+        ]
+      },
+      "logoImageId": "img_logo_entidad",
+      "backgroundImageId": "img_portada_principal"
+    },
+    "sections": [
+      {
+        "id": "sec_actualidad",
+        "type": "articles",
+        "title": "Actualidad",
+        "slug": "actualidad",
+        "items": [
+          {
+            "id": "art_001",
+            "type": "article",
+            "title": {
+              "rawText": "Entrevista al equipo fundador",
+              "spans": [
+                {
+                  "type": "text",
+                  "text": "Entrevista al equipo fundador"
+                }
+              ]
+            },
+            "subtitle": {
+              "rawText": "Cómo convertir una idea en un producto publicable",
+              "spans": [
+                {
+                  "type": "text",
+                  "text": "Cómo convertir una idea en un producto publicable"
+                }
+              ]
+            },
+            "author": {
+              "rawText": "Redacción",
+              "spans": [
+                {
+                  "type": "text",
+                  "text": "Redacción"
+                }
+              ]
+            },
+            "summary": {
+              "rawText": "Una conversación breve sobre visión de producto, ejecución técnica y aprendizaje temprano.",
+              "spans": [
+                {
+                  "type": "text",
+                  "text": "Una conversación breve sobre visión de producto, ejecución técnica y aprendizaje temprano."
+                }
+              ]
+            },
+            "heroImageId": "img_articulo_hero",
+            "blocks": [
+              {
+                "id": "blk_1",
+                "type": "paragraph",
+                "content": {
+                  "rawText": "Este número de prueba sirve para comprobar que el pipeline puede interpretar contenido editorial con estructura estable. Puedes consultar más información en la web oficial antes de pasar a una maqueta más ambiciosa.",
+                  "spans": [
+                    {
+                      "type": "text",
+                      "text": "Este número de prueba sirve para comprobar que el pipeline puede interpretar contenido editorial con estructura estable. Puedes consultar más información en la "
+                    },
+                    {
+                      "type": "link",
+                      "text": "web oficial",
+                      "href": "https://example.com"
+                    },
+                    {
+                      "type": "text",
+                      "text": " antes de pasar a una maqueta más ambiciosa."
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "blk_2",
+                "type": "heading",
+                "level": 2,
+                "content": {
+                  "rawText": "Del concepto al sistema",
+                  "spans": [
+                    {
+                      "type": "text",
+                      "text": "Del concepto al sistema"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "blk_3",
+                "type": "paragraph",
+                "content": {
+                  "rawText": "El objetivo del MVP no es cubrir todos los casos posibles, sino validar que el contrato entre contenido, parser y renderer es determinista, fácil de mantener y robusto ante entradas reales.",
+                  "spans": [
+                    {
+                      "type": "text",
+                      "text": "El objetivo del MVP no es cubrir todos los casos posibles, sino validar que el contrato entre contenido, parser y renderer es determinista, fácil de mantener y robusto ante entradas reales."
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "blk_4",
+                "type": "quote",
+                "content": {
+                  "rawText": "No estamos diseñando un documento suelto; estamos diseñando un sistema repetible de publicación.",
+                  "spans": [
+                    {
+                      "type": "text",
+                      "text": "No estamos diseñando un documento suelto; estamos diseñando un sistema repetible de publicación."
+                    }
+                  ]
+                },
+                "attribution": null
+              },
+              {
+                "id": "blk_5",
+                "type": "image",
+                "imageId": "img_articulo_equipo",
+                "caption": {
+                  "rawText": "Equipo durante la sesión de definición del MVP.",
+                  "spans": [
+                    {
+                      "type": "text",
+                      "text": "Equipo durante la sesión de definición del MVP."
+                    }
+                  ]
+                },
+                "altText": null
+              },
+              {
+                "id": "blk_6",
+                "type": "paragraph",
+                "content": {
+                  "rawText": "Si esta fixture se procesa correctamente, ya existe una base suficientemente fiable para añadir nuevas secciones, más artículos y variantes de layout en iteraciones posteriores.",
+                  "spans": [
+                    {
+                      "type": "text",
+                      "text": "Si esta fixture se procesa correctamente, ya existe una base suficientemente fiable para añadir nuevas secciones, más artículos y variantes de layout en iteraciones posteriores."
+                    }
+                  ]
+                }
+              }
+            ],
+            "imageRefs": [
+              "img_articulo_hero",
+              "img_articulo_equipo"
+            ],
+            "hyperlinkRefs": [
+              {
+                "href": "https://example.com",
+                "context": "article-body"
+              }
+            ],
+            "meta": {
+              "order": 1,
+              "estimatedReadingMinutes": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "sec_publicidad",
+        "type": "advertising",
+        "title": "Publicidad",
+        "slug": "publicidad",
+        "items": [
+          {
+            "id": "ad_001",
+            "type": "ad",
+            "layout": "ad-double",
+            "title": null,
+            "items": [
+              {
+                "id": "ad_item_1",
+                "imageId": "img_anuncio_a",
+                "href": "https://anunciante-a.example.com",
+                "label": null
+              },
+              {
+                "id": "ad_item_2",
+                "imageId": "img_anuncio_b",
+                "href": "https://anunciante-b.example.com",
+                "label": null
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "assets": {
+      "images": {
+        "img_logo_entidad": {
+          "id": "img_logo_entidad",
+          "originalFilename": "logo-entidad.png",
+          "relativePath": "imagenes/logo-entidad.png",
+          "mimeType": "image/png",
+          "width": null,
+          "height": null,
+          "roleHints": [
+            "cover-logo"
+          ],
+          "source": "zip_folder"
+        },
+        "img_portada_principal": {
+          "id": "img_portada_principal",
+          "originalFilename": "portada-principal.jpg",
+          "relativePath": "imagenes/portada-principal.jpg",
+          "mimeType": "image/jpeg",
+          "width": null,
+          "height": null,
+          "roleHints": [
+            "cover-background"
+          ],
+          "source": "zip_folder"
+        },
+        "img_articulo_hero": {
+          "id": "img_articulo_hero",
+          "originalFilename": "articulo-hero.jpg",
+          "relativePath": "imagenes/articulo-hero.jpg",
+          "mimeType": "image/jpeg",
+          "width": null,
+          "height": null,
+          "roleHints": [
+            "article-image"
+          ],
+          "source": "zip_folder"
+        },
+        "img_articulo_equipo": {
+          "id": "img_articulo_equipo",
+          "originalFilename": "articulo-equipo.jpg",
+          "relativePath": "imagenes/articulo-equipo.jpg",
+          "mimeType": "image/jpeg",
+          "width": null,
+          "height": null,
+          "roleHints": [
+            "article-image"
+          ],
+          "source": "zip_folder"
+        },
+        "img_anuncio_a": {
+          "id": "img_anuncio_a",
+          "originalFilename": "anuncio-a.jpg",
+          "relativePath": "imagenes/anuncio-a.jpg",
+          "mimeType": "image/jpeg",
+          "width": null,
+          "height": null,
+          "roleHints": [
+            "ad-image"
+          ],
+          "source": "zip_folder"
+        },
+        "img_anuncio_b": {
+          "id": "img_anuncio_b",
+          "originalFilename": "anuncio-b.jpg",
+          "relativePath": "imagenes/anuncio-b.jpg",
+          "mimeType": "image/jpeg",
+          "width": null,
+          "height": null,
+          "roleHints": [
+            "ad-image"
+          ],
+          "source": "zip_folder"
+        }
+      }
+    },
+    "meta": {
+      "articleCount": 1,
+      "sectionCount": 2,
+      "adCount": 1,
+      "imageCount": 6,
+      "generatedFrom": "docx_zip"
+    }
+  },
+  "validation": {
+    "isValid": true,
+    "canRender": true,
+    "summary": {
+      "errorCount": 0,
+      "warningCount": 0
+    },
+    "errors": [],
+    "warnings": []
+  }
+}

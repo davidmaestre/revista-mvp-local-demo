@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0",
+  "parserVersion": "0.1.0",
+  "source": {
+    "inputType": "docx_zip",
+    "originalFilename": "revista-demo.zip",
+    "docxEntry": "contenido.docx",
+    "imagesFolderEntry": "imagenes/",
+    "discoveredFiles": [
+      {
+        "path": "contenido.docx",
+        "kind": "docx",
+        "exists": true
+      },
+      {
+        "path": "imagenes/",
+        "kind": "folder",
+        "exists": true
+      },
+      {
+        "path": "imagenes/logo.png",
+        "kind": "image",
+        "exists": true
+      }
+    ]
+  },
+  "magazine": {
+    "id": "mag_demo_001",
+    "slug": "revista-demo-001",
+    "title": "Revista Demo",
+    "issue": "01/2026",
+    "language": "es",
+    "cover": {
+      "type": "cover",
+      "title": {
+        "rawText": "Revista Demo",
+        "spans": [
+          {
+            "type": "text",
+            "text": "Revista Demo"
+          }
+        ]
+      },
+      "logoImageId": "img_logo"
+    },
+    "sections": [
+      {
+        "id": "sec_articles",
+        "type": "articles",
+        "title": "Actualidad",
+        "slug": "actualidad",
+        "items": [
+          {
+            "id": "art_001",
+            "type": "article",
+            "title": {
+              "rawText": "Artículo demo",
+              "spans": [
+                {
+                  "type": "text",
+                  "text": "Artículo demo"
+                }
+              ]
+            },
+            "blocks": [
+              {
+                "id": "blk_001",
+                "type": "paragraph",
+                "content": {
+                  "rawText": "Texto del artículo.",
+                  "spans": [
+                    {
+                      "type": "text",
+                      "text": "Texto del artículo."
+                    }
+                  ]
+                }
+              }
+            ],
+            "imageRefs": [],
+            "hyperlinkRefs": [],
+            "meta": {
+              "order": 1
+            }
+          }
+        ]
+      }
+    ],
+    "assets": {
+      "images": {
+        "img_logo": {
+          "id": "img_logo",
+          "originalFilename": "logo.png",
+          "relativePath": "imagenes/logo.png",
+          "mimeType": "image/png",
+          "roleHints": [
+            "cover-logo"
+          ],
+          "source": "zip_folder"
+        }
+      }
+    },
+    "meta": {
+      "articleCount": 1,
+      "sectionCount": 1,
+      "adCount": 0,
+      "imageCount": 1,
+      "generatedFrom": "docx_zip"
+    }
+  },
+  "validation": {
+    "isValid": true,
+    "canRender": true,
+    "summary": {
+      "errorCount": 0,
+      "warningCount": 0
+    },
+    "errors": [],
+    "warnings": []
+  }
+}

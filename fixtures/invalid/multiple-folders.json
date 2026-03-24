@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "parserVersion": "0.1.0",
+  "source": {
+    "inputType": "docx_zip",
+    "originalFilename": "revista-invalida.zip",
+    "docxEntry": "contenido.docx",
+    "imagesFolderEntry": null,
+    "discoveredFiles": [
+      {
+        "path": "contenido.docx",
+        "kind": "docx",
+        "exists": true
+      },
+      {
+        "path": "imagenes/",
+        "kind": "folder",
+        "exists": true
+      },
+      {
+        "path": "recursos-extra/",
+        "kind": "folder",
+        "exists": true
+      }
+    ]
+  },
+  "magazine": null,
+  "validation": {
+    "isValid": false,
+    "canRender": false,
+    "summary": {
+      "errorCount": 1,
+      "warningCount": 0
+    },
+    "errors": [
+      {
+        "code": "ZIP_MULTIPLE_FOLDERS",
+        "severity": "error",
+        "message": "El paquete ZIP contiene más de una carpeta y no puede resolverse la carpeta única de imágenes.",
+        "path": "source.discoveredFiles",
+        "details": {
+          "folders": [
+            "imagenes/",
+            "recursos-extra/"
+          ]
+        }
+      }
+    ],
+    "warnings": []
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.base.json",
+  "files": [],
+  "references": [
+    { "path": "./packages/shared" },
+    { "path": "./packages/magazine-schema" },
+    { "path": "./packages/input-validator" },
+    { "path": "./packages/docx-parser" },
+    { "path": "./packages/renderer" },
+    { "path": "./apps/web" }
+  ]
+}

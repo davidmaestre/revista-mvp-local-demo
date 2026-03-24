@@ -1,0 +1,1004 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/parse-result.schema.json",
+  "title": "ParseResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "parserVersion",
+    "source",
+    "magazine",
+    "validation"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "parserVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "$ref": "#/$defs/SourcePackage"
+    },
+    "magazine": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Magazine"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "validation": {
+      "$ref": "#/$defs/ValidationReport"
+    }
+  },
+  "$defs": {
+    "DiscoveredFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "kind",
+        "exists"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "docx",
+            "image",
+            "folder",
+            "unknown"
+          ]
+        },
+        "exists": {
+          "type": "boolean"
+        }
+      }
+    },
+    "SourcePackage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inputType",
+        "docxEntry",
+        "imagesFolderEntry",
+        "discoveredFiles"
+      ],
+      "properties": {
+        "inputType": {
+          "type": "string",
+          "const": "docx_zip"
+        },
+        "originalFilename": {
+          "type": "string",
+          "minLength": 1
+        },
+        "docxEntry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "imagesFolderEntry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "discoveredFiles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DiscoveredFile"
+          }
+        }
+      }
+    },
+    "TextSpan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "text"
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "LinkSpan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text",
+        "href"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "link"
+        },
+        "text": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "RichTextSpan": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/TextSpan"
+        },
+        {
+          "$ref": "#/$defs/LinkSpan"
+        }
+      ]
+    },
+    "RichText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rawText",
+        "spans"
+      ],
+      "properties": {
+        "rawText": {
+          "type": "string"
+        },
+        "spans": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RichTextSpan"
+          }
+        }
+      }
+    },
+    "HyperlinkRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "href",
+        "context"
+      ],
+      "properties": {
+        "href": {
+          "type": "string",
+          "format": "uri"
+        },
+        "context": {
+          "type": "string",
+          "enum": [
+            "article-title",
+            "article-body",
+            "caption",
+            "ad"
+          ]
+        }
+      }
+    },
+    "CoverBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "cover"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RichText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subtitle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RichText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "logoImageId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "backgroundImageId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
+    },
+    "ParagraphBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "content"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "paragraph"
+        },
+        "content": {
+          "$ref": "#/$defs/RichText"
+        }
+      }
+    },
+    "HeadingBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "level",
+        "content"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "heading"
+        },
+        "level": {
+          "type": "integer",
+          "enum": [
+            2,
+            3
+          ]
+        },
+        "content": {
+          "$ref": "#/$defs/RichText"
+        }
+      }
+    },
+    "QuoteBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "content"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "quote"
+        },
+        "content": {
+          "$ref": "#/$defs/RichText"
+        },
+        "attribution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RichText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "ImageBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "imageId"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "image"
+        },
+        "imageId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "caption": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RichText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "altText": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "ArticleBlock": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ParagraphBlock"
+        },
+        {
+          "$ref": "#/$defs/HeadingBlock"
+        },
+        {
+          "$ref": "#/$defs/QuoteBlock"
+        },
+        {
+          "$ref": "#/$defs/ImageBlock"
+        }
+      ]
+    },
+    "ArticleMeta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "order"
+      ],
+      "properties": {
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "estimatedReadingMinutes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "Article": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "title",
+        "blocks",
+        "imageRefs",
+        "hyperlinkRefs",
+        "meta"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "article"
+        },
+        "title": {
+          "$ref": "#/$defs/RichText"
+        },
+        "subtitle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RichText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "author": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RichText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RichText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "heroImageId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/ArticleBlock"
+          }
+        },
+        "imageRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "hyperlinkRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HyperlinkRef"
+          }
+        },
+        "meta": {
+          "$ref": "#/$defs/ArticleMeta"
+        }
+      }
+    },
+    "AdItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "imageId",
+        "href"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "imageId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "href": {
+          "type": "string",
+          "format": "uri"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "AdBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "layout",
+        "items"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "ad"
+        },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "ad-single",
+            "ad-double",
+            "ad-triple"
+          ]
+        },
+        "title": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RichText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/AdItem"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "layout": {
+                "const": "ad-single"
+              }
+            },
+            "required": [
+              "layout"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 1,
+                "maxItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "layout": {
+                "const": "ad-double"
+              }
+            },
+            "required": [
+              "layout"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "layout": {
+                "const": "ad-triple"
+              }
+            },
+            "required": [
+              "layout"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "title",
+        "slug",
+        "items"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "articles",
+            "advertising"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1
+        },
+        "items": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "articles"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Article"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "advertising"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/AdBlock"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ImageAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "originalFilename",
+        "relativePath",
+        "roleHints",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "originalFilename": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relativePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mimeType": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "width": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "height": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "roleHints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "cover-logo",
+              "cover-background",
+              "article-image",
+              "ad-image",
+              "unknown"
+            ]
+          }
+        },
+        "source": {
+          "type": "string",
+          "const": "zip_folder"
+        }
+      }
+    },
+    "AssetRegistry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "images"
+      ],
+      "properties": {
+        "images": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/ImageAsset"
+          }
+        }
+      }
+    },
+    "MagazineMeta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "articleCount",
+        "sectionCount",
+        "adCount",
+        "imageCount",
+        "generatedFrom"
+      ],
+      "properties": {
+        "articleCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sectionCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "adCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "imageCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "generatedFrom": {
+          "type": "string",
+          "const": "docx_zip"
+        }
+      }
+    },
+    "Magazine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "slug",
+        "title",
+        "cover",
+        "sections",
+        "assets",
+        "meta"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issue": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cover": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CoverBlock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Section"
+          }
+        },
+        "assets": {
+          "$ref": "#/$defs/AssetRegistry"
+        },
+        "meta": {
+          "$ref": "#/$defs/MagazineMeta"
+        }
+      }
+    },
+    "ValidationIssue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "ZIP_EMPTY_PACKAGE",
+            "ZIP_MISSING_DOCX",
+            "ZIP_MULTIPLE_DOCX",
+            "ZIP_MISSING_IMAGES_FOLDER",
+            "ZIP_MULTIPLE_FOLDERS",
+            "ASSET_IMAGE_NOT_FOUND",
+            "ASSET_IMAGE_DUPLICATE_NAME",
+            "ASSET_IMAGE_UNSUPPORTED_FORMAT",
+            "MAGAZINE_MISSING_COVER",
+            "MAGAZINE_EMPTY",
+            "SECTION_EMPTY",
+            "ARTICLE_MISSING_TITLE",
+            "ARTICLE_EMPTY_BODY",
+            "ARTICLE_INVALID_BLOCK_SEQUENCE",
+            "ARTICLE_HYPERLINK_INVALID",
+            "ARTICLE_IMAGE_REF_INVALID",
+            "IMAGE_CAPTION_WITHOUT_IMAGE",
+            "AD_LAYOUT_INVALID",
+            "AD_ITEM_MISSING_IMAGE",
+            "AD_ITEM_MISSING_HREF",
+            "AD_ITEM_INVALID_HREF",
+            "DOCX_MARKER_UNCLOSED",
+            "DOCX_MARKER_UNEXPECTED",
+            "DOCX_FIELD_MISSING_VALUE",
+            "DOCX_BLOCK_ORDER_INVALID"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "error",
+            "warning"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "entityId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "details": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        }
+      }
+    },
+    "ValidationSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "errorCount",
+        "warningCount"
+      ],
+      "properties": {
+        "errorCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warningCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "ValidationReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "isValid",
+        "canRender",
+        "summary",
+        "errors",
+        "warnings"
+      ],
+      "properties": {
+        "isValid": {
+          "type": "boolean"
+        },
+        "canRender": {
+          "type": "boolean"
+        },
+        "summary": {
+          "$ref": "#/$defs/ValidationSummary"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ValidationIssue"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ValidationIssue"
+          }
+        }
+      }
+    }
+  }
+}

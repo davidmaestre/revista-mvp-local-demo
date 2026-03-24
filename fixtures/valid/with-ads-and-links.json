@@ -1,0 +1,239 @@
+{
+  "schemaVersion": "1.0",
+  "parserVersion": "0.1.0",
+  "source": {
+    "inputType": "docx_zip",
+    "originalFilename": "revista-marzo.zip",
+    "docxEntry": "contenido.docx",
+    "imagesFolderEntry": "imagenes/",
+    "discoveredFiles": [
+      {
+        "path": "contenido.docx",
+        "kind": "docx",
+        "exists": true
+      },
+      {
+        "path": "imagenes/",
+        "kind": "folder",
+        "exists": true
+      },
+      {
+        "path": "imagenes/logo.png",
+        "kind": "image",
+        "exists": true
+      },
+      {
+        "path": "imagenes/portada.jpg",
+        "kind": "image",
+        "exists": true
+      },
+      {
+        "path": "imagenes/equipo.jpg",
+        "kind": "image",
+        "exists": true
+      },
+      {
+        "path": "imagenes/anuncio-a.jpg",
+        "kind": "image",
+        "exists": true
+      },
+      {
+        "path": "imagenes/anuncio-b.jpg",
+        "kind": "image",
+        "exists": true
+      }
+    ]
+  },
+  "magazine": {
+    "id": "mag_2026_03_demo",
+    "slug": "revista-marzo-2026",
+    "title": "Revista Marzo 2026",
+    "issue": "03/2026",
+    "language": "es",
+    "cover": {
+      "type": "cover",
+      "title": {
+        "rawText": "Revista Marzo 2026",
+        "spans": [
+          {
+            "type": "text",
+            "text": "Revista Marzo 2026"
+          }
+        ]
+      },
+      "logoImageId": "img_logo",
+      "backgroundImageId": "img_cover_bg"
+    },
+    "sections": [
+      {
+        "id": "sec_actualidad",
+        "type": "articles",
+        "title": "Actualidad",
+        "slug": "actualidad",
+        "items": [
+          {
+            "id": "art_001",
+            "type": "article",
+            "title": {
+              "rawText": "Entrevista al equipo fundador",
+              "spans": [
+                {
+                  "type": "text",
+                  "text": "Entrevista al equipo fundador"
+                }
+              ]
+            },
+            "heroImageId": "img_article_hero",
+            "blocks": [
+              {
+                "id": "blk_1",
+                "type": "paragraph",
+                "content": {
+                  "rawText": "Puedes consultar más información en la web oficial.",
+                  "spans": [
+                    {
+                      "type": "text",
+                      "text": "Puedes consultar más información en la "
+                    },
+                    {
+                      "type": "link",
+                      "text": "web oficial",
+                      "href": "https://example.com"
+                    },
+                    {
+                      "type": "text",
+                      "text": "."
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "blk_2",
+                "type": "image",
+                "imageId": "img_article_hero",
+                "caption": {
+                  "rawText": "Equipo durante la presentación.",
+                  "spans": [
+                    {
+                      "type": "text",
+                      "text": "Equipo durante la presentación."
+                    }
+                  ]
+                }
+              }
+            ],
+            "imageRefs": [
+              "img_article_hero"
+            ],
+            "hyperlinkRefs": [
+              {
+                "href": "https://example.com",
+                "context": "article-body"
+              }
+            ],
+            "meta": {
+              "order": 1,
+              "estimatedReadingMinutes": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "sec_ads",
+        "type": "advertising",
+        "title": "Publicidad",
+        "slug": "publicidad",
+        "items": [
+          {
+            "id": "ad_001",
+            "type": "ad",
+            "layout": "ad-double",
+            "items": [
+              {
+                "id": "ad_item_1",
+                "imageId": "img_ad_1",
+                "href": "https://anunciante-a.com"
+              },
+              {
+                "id": "ad_item_2",
+                "imageId": "img_ad_2",
+                "href": "https://anunciante-b.com"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "assets": {
+      "images": {
+        "img_logo": {
+          "id": "img_logo",
+          "originalFilename": "logo.png",
+          "relativePath": "imagenes/logo.png",
+          "mimeType": "image/png",
+          "roleHints": [
+            "cover-logo"
+          ],
+          "source": "zip_folder"
+        },
+        "img_cover_bg": {
+          "id": "img_cover_bg",
+          "originalFilename": "portada.jpg",
+          "relativePath": "imagenes/portada.jpg",
+          "mimeType": "image/jpeg",
+          "roleHints": [
+            "cover-background"
+          ],
+          "source": "zip_folder"
+        },
+        "img_article_hero": {
+          "id": "img_article_hero",
+          "originalFilename": "equipo.jpg",
+          "relativePath": "imagenes/equipo.jpg",
+          "mimeType": "image/jpeg",
+          "roleHints": [
+            "article-image"
+          ],
+          "source": "zip_folder"
+        },
+        "img_ad_1": {
+          "id": "img_ad_1",
+          "originalFilename": "anuncio-a.jpg",
+          "relativePath": "imagenes/anuncio-a.jpg",
+          "mimeType": "image/jpeg",
+          "roleHints": [
+            "ad-image"
+          ],
+          "source": "zip_folder"
+        },
+        "img_ad_2": {
+          "id": "img_ad_2",
+          "originalFilename": "anuncio-b.jpg",
+          "relativePath": "imagenes/anuncio-b.jpg",
+          "mimeType": "image/jpeg",
+          "roleHints": [
+            "ad-image"
+          ],
+          "source": "zip_folder"
+        }
+      }
+    },
+    "meta": {
+      "articleCount": 1,
+      "sectionCount": 2,
+      "adCount": 1,
+      "imageCount": 5,
+      "generatedFrom": "docx_zip"
+    }
+  },
+  "validation": {
+    "isValid": true,
+    "canRender": true,
+    "summary": {
+      "errorCount": 0,
+      "warningCount": 0
+    },
+    "errors": [],
+    "warnings": []
+  }
+}

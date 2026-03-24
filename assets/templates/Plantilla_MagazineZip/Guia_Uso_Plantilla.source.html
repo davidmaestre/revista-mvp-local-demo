@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guía de uso · Plantilla MagazineZip</title>
+    <style>
+      :root {
+        --bg: #f3f4f6;
+        --surface: #ffffff;
+        --ink: #1f2937;
+        --muted: #6b7280;
+        --brand: #ec0057;
+        --ok: #166534;
+        --warn: #b45309;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 32px 20px;
+        background: radial-gradient(circle at top left, #fff, var(--bg));
+        color: var(--ink);
+        font: 16px/1.55 "IBM Plex Sans", "Segoe UI", sans-serif;
+      }
+      .wrap {
+        max-width: 920px;
+        margin: 0 auto;
+        display: grid;
+        gap: 16px;
+      }
+      .card {
+        background: var(--surface);
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      }
+      h1 { margin: 0; font-size: clamp(1.4rem, 3.5vw, 2rem); }
+      h2 { margin: 0 0 10px; font-size: 1.1rem; }
+      p { margin: 8px 0 0; }
+      ul { margin: 8px 0 0; padding-left: 20px; }
+      code {
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        padding: 2px 6px;
+        font-size: 0.92em;
+      }
+      .pill {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        color: #fff;
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .ok { background: var(--ok); }
+      .warn { background: var(--warn); }
+      .brand { color: var(--brand); font-weight: 700; }
+      .muted { color: var(--muted); }
+      .footer { font-size: 14px; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="card">
+        <h1>Plantilla MagazineZip · Guía de uso</h1>
+        <p>
+          Esta plantilla está preparada para crear una revista digital con estructura compatible con el parser del MVP.
+          Completa el DOCX y empaquétalo en un <span class="brand">.zip</span> junto con la carpeta de imágenes.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>1. Estructura de carpeta obligatoria</h2>
+        <ul>
+          <li>1 único archivo <code>.docx</code> (contenido editorial).</li>
+          <li>1 única carpeta <code>imagenes/</code> con los assets visuales.</li>
+          <li>Empaquetar ambos en un único <code>.zip</code>.</li>
+        </ul>
+        <span class="pill ok">Recomendado: mantener nombres de archivo simples y sin duplicados</span>
+      </section>
+
+      <section class="card">
+        <h2>2. Qué puedes hacer en el DOCX</h2>
+        <ul>
+          <li>Definir portada, secciones de artículos y secciones de publicidad.</li>
+          <li>Crear artículos con bloques: párrafo, heading, cita e imagen.</li>
+          <li>Añadir captions, links inline y anuncios <code>ad-single/ad-double/ad-triple</code>.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>3. Qué no debes hacer</h2>
+        <ul>
+          <li>No añadir más de un DOCX en el ZIP.</li>
+          <li>No añadir más de una carpeta al mismo nivel del DOCX.</li>
+          <li>No referenciar imágenes que no existan en <code>imagenes/</code>.</li>
+          <li>No usar marcadores abiertos/cerrados de forma incorrecta.</li>
+        </ul>
+        <span class="pill warn">Si el validador detecta errores graves, no se podrá generar la revista</span>
+      </section>
+
+      <section class="card footer">
+        <p><strong>Checklist rápido antes de subir tu ZIP</strong></p>
+        <ul>
+          <li>¿Hay solo un DOCX?</li>
+          <li>¿Hay solo una carpeta de imágenes?</li>
+          <li>¿Las referencias de imágenes del DOCX existen?</li>
+          <li>¿Los enlaces y marcadores están bien cerrados?</li>
+        </ul>
+        <p class="muted">Plantilla para uso interno · MagazineZip</p>
+      </section>
+    </main>
+  </body>
+</html>

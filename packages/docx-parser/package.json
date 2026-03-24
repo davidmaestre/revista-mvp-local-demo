@@ -1,0 +1,17 @@
+{
+  "name": "@repo/docx-parser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@repo/input-validator": "0.1.0",
+    "@repo/magazine-schema": "0.1.0",
+    "@repo/shared": "0.1.0",
+    "jszip": "^3.10.1"
+  },
+  "scripts": {
+    "typecheck:pkg": "tsc -p tsconfig.json --noEmit"
+  }
+}

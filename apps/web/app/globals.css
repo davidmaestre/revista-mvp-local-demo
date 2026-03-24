@@ -1,0 +1,82 @@
+:root {
+  color-scheme: light;
+  --bg: #e3e3e3;
+  --surface: #ffffff;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --ok: #166534;
+  --warn: #92400e;
+  --err: #991b1b;
+  --brand: #ec0057;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+.upload-analysis-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+.upload-analysis-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-logo {
+  width: min(100%, 420px);
+}
+
+.upload-dropzone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.upload-dropzone-text {
+  text-align: center;
+}
+
+.mobile-footer-gap {
+  height: 100px;
+}
+
+@media (min-width: 980px) {
+  .upload-analysis-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 979px) {
+  .hero-logo {
+    width: min(100%, 365px);
+  }
+
+  .upload-dropzone {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mobile-footer-gap {
+    height: 78px;
+  }
+}
